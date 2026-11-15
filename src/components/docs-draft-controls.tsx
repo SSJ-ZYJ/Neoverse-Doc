@@ -5,7 +5,7 @@
 
 'use client';
 
-import { UiAction } from '@neoverse-ui/react';
+import { UiAction } from '@/runtime/neoverse-ui';
 import { ArrowLeft, Eye } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { TransitionLink } from '@/features/transition';

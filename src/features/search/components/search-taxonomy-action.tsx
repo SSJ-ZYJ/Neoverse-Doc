@@ -2,7 +2,7 @@
 
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import { Search } from 'lucide-react';
-import { UiButton } from '@neoverse-ui/react';
+import { UiButton } from '@/runtime/neoverse-ui';
 import { SEARCH_QUERY_PARAM, SEARCH_TAG_PARAM } from '../search-intent';
 
 export function SearchTaxonomyAction({

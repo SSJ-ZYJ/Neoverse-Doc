@@ -3,7 +3,16 @@ import type { ComponentProps, ReactNode } from 'react';
 import { CalloutDescription, CalloutTitle } from 'fumadocs-ui/components/callout';
 import { UiNotice, type NoticeVariant } from '@neoverse-ui/react';
 
-type DocCalloutType = 'info' | 'warn' | 'error' | 'success' | 'warning' | 'idea' | 'tip' | 'neutral' | 'danger';
+type DocCalloutType =
+  | 'info'
+  | 'warn'
+  | 'error'
+  | 'success'
+  | 'warning'
+  | 'idea'
+  | 'tip'
+  | 'neutral'
+  | 'danger';
 
 type DocCalloutProps = Omit<ComponentProps<'div'>, 'title'> & {
   title?: ReactNode;
@@ -39,8 +48,7 @@ function DocCalloutFrame({
   ...props
 }: DocCalloutProps) {
   const Icon = calloutIcons[type] ?? Info;
-  const statusIcon =
-    icon ?? <Icon aria-hidden="true" className="size-5 shrink-0" />;
+  const statusIcon = icon ?? <Icon aria-hidden="true" className="size-5 shrink-0" />;
 
   return (
     <UiNotice

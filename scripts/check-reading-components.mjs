@@ -146,7 +146,7 @@ createRoot(document.getElementById('root')!).render(<Fixture />);
         codeScrollable:
           code.scrollWidth > code.clientWidth && getComputedStyle(code).overflowX === 'auto',
         bodyFits: document.documentElement.scrollWidth <= window.innerWidth,
-        spinner: getComputedStyle(document.querySelector('.ui-button-control__spinner'))
+        spinner: getComputedStyle(document.querySelector('#loading .ui-loading-indicator'))
           .animationName,
         blur: getComputedStyle(document.querySelector('.glass-codeblock')).backdropFilter,
       };
@@ -167,6 +167,15 @@ createRoot(document.getElementById('root')!).render(<Fixture />);
 
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(`${origin}${articlePath}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.docs-code-copy');
+  await page.click('.docs-code-copy');
+  await page.waitForSelector('.docs-code-copy[data-checked]');
+  assert.ok(
+    await page.evaluate(
+      () => typeof window.__readingClipboard === 'string' && window.__readingClipboard.length > 0,
+    ),
+    'real exported article copies its code through the shared button',
+  );
   await page.waitForFunction(() =>
     document.querySelector('.docs-code-tabs')?.style.getPropertyValue('--tab-indicator-w'),
   );
@@ -204,8 +213,35 @@ createRoot(document.getElementById('root')!).render(<Fixture />);
     'production article fits narrow viewport',
   );
   assert.deepEqual(errors, []);
+  // Exercise the shared controls on real exported pages after hydration.
+  // 在真实静态导出页面完成注水后验证共享交互控件。
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.goto(`${origin}${articlePath}`, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
+  await page.waitForSelector('.docs-back-to-top[data-visible]');
+  assert.equal(await page.$eval('.docs-back-to-top', (node) => node.tagName), 'BUTTON');
+  await page.click('.docs-back-to-top[data-visible]');
+  await page.waitForFunction(() => window.scrollY < 5);
+  for (const width of [1440, 390]) {
+    for (const theme of ['light', 'dark']) {
+      await page.setViewport({ width, height: 900 });
+      await page.goto(`${origin}/zh`, { waitUntil: 'domcontentloaded' });
+      await page.evaluate((value) => {
+        document.documentElement.className = value;
+        localStorage.setItem('theme', value);
+      }, theme);
+      await page.waitForSelector('a.home-cta.ui-action');
+      assert.equal(
+        await page.$eval('a.home-cta', (node) => node.getAttribute('href')),
+        '/zh/learn',
+      );
+      await page.click('a.home-cta');
+      await page.waitForFunction(() => location.pathname.replace(/\/$/, '') === '/zh/learn');
+    }
+  }
+  assert.deepEqual(errors, []);
   console.log(
-    'Reading regression passed: native button ref/events/loading/form, code title/copy/blank lines/long code, mobile scroll in both themes, reduced motion, Tabs keyboard, disclosure, and navigation semantics.',
+    'Reading regression passed: native button ref/events/loading/form, code copy, mobile scroll, reduced motion, Tabs, disclosure, real back-to-top and homepage Action navigation in both themes and viewports.',
   );
 } finally {
   await browser?.close();

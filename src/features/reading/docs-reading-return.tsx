@@ -4,7 +4,7 @@
 'use client';
 
 import { ArrowLeft, X } from 'lucide-react';
-import { UiButton, UiIconButton } from '@neoverse-ui/react';
+import { UiButton, UiIconButton } from '@/runtime/neoverse-ui';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';

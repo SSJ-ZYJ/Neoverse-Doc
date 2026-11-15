@@ -3,7 +3,7 @@
 
 'use client';
 
-import { UiAction } from '@neoverse-ui/react';
+import { UiAction } from '@/runtime/neoverse-ui';
 import { ArrowLeft, BookOpen, Home } from 'lucide-react';
 import { useParams, usePathname } from 'next/navigation';
 import { StatusCodeDisplay } from '@/components/status-code-display';

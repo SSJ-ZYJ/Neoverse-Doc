@@ -60,13 +60,22 @@ Neoverse-Docs 是一份持续更新的开源在线学习文档，面向计算机
 
 - **Node.js** >= 20
 - **Bun** >= 1.0
+- **UI 依赖**：使用官方 npm 精确版本，不再需要兄弟 UI 仓库或被忽略的历史 tarball；`bun install --frozen-lockfile` 按锁文件安装。
+
+### Neoverse UI 依赖边界
+
+当前发布基线为 `tokens` / `tailwind` / `react` 0.3.0、`motion` / `glass-runtime` 0.2.1、`giscus-theme` 0.2.0；三个 overrides 与对应直接依赖保持一致。版本按各包实际发布线锁定，不统一写成同一个版本号。
+
+交互组件 `UiAction`、`UiButton`、`UiIconButton` 经 `src/runtime/neoverse-ui.ts` 的窄客户端入口接入，避免共享组件生成的事件处理器穿过 RSC 边界。页面及展示用 `UiNotice` 保持服务端渲染；路由、文案、业务布局与事件仍由 Docs 管理。
+
+`bun run sync:ui-assets` 会复制已安装的 Giscus 主题。只有在隔离验收中显式切为兄弟仓库 `file:` 依赖时，才先委托 UI 的 `scripts/sync-consumer.ts` 构建并核验全部嵌套 dist；它不自动升级依赖，也不改变正式 npm 来源。本地候选验证不能代替正式包安装结果。跨版本契约见 [0.1 → 0.2](https://github.com/SSJ-ZYJ/Neoverse-UI/blob/dev/docs/migration-0.2.0.md) 与 [0.2 → 0.3](https://github.com/SSJ-ZYJ/Neoverse-UI/blob/dev/docs/migration-0.3.0.md)。
 
 ### 安装与运行
 
 ```bash
 git clone https://github.com/SSJ-ZYJ/Neoverse-Doc.git
 cd Neoverse-Doc
-bun install     # 安装依赖
+bun install --frozen-lockfile
 bun dev         # 启动开发服务器，浏览器打开 http://localhost:3001
 ```
 
@@ -92,9 +101,13 @@ bun run start   # 本地预览静态产物
 | `bun run check:architecture` | 架构层依赖边界检查（`prebuild` 自动执行） |
 | `bun run build` | 生产构建（输出至 `out/`） |
 | `bun run typecheck` | 类型检查（含 MDX 内容校验） |
+| `bun run check:callouts` | 共享 Callout 的服务端兼容性检查，无浏览器 |
+| `bun run check:reading` | 使用现有 `out/` 运行阅读组件与真实页面浏览器回归 |
 | `bun run lint` | Biome Lint |
 | `bun run format` | Biome 格式化 |
 | `bun run check` | Biome 检查并自动修复 |
+
+PR 的 Quality 流程在单测后执行 `check:callouts`。Build 流程只构建一次，随后安装当前 Puppeteer 所需的 Chrome，并用同一份静态产物执行 `check:reading`；不重新构建站点或生成 Mermaid。浏览器回归在远端运行，工作流配置通过检查不代表页面回归已经通过。
 
 ## 贡献与反馈
 

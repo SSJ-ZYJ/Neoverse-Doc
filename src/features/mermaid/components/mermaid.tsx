@@ -15,7 +15,7 @@
 'use client';
 
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { UiIconButton } from '@neoverse-ui/react';
+import { UiIconButton } from '@/runtime/neoverse-ui';
 import { Code2, Eye, Maximize, Minimize, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import {
   type CSSProperties,

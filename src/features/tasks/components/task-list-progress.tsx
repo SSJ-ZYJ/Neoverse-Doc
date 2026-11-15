@@ -8,7 +8,7 @@
  */
 'use client';
 
-import { UiAction } from '@neoverse-ui/react';
+import { UiAction } from '@/runtime/neoverse-ui';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { ArrowDown, ListChecks } from 'lucide-react';
 import { usePathname } from 'next/navigation';
@@ -253,7 +253,7 @@ export function TaskListProgress() {
 
   return (
     <section
-      className="material-glass-card mdx-task-progress"
+      className="material-glass-elevated mdx-task-progress"
       data-card="true"
       data-nd-interaction="control"
       aria-label={progressLabel}

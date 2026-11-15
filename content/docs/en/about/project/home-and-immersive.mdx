@@ -270,7 +270,7 @@ The TOC thumb follows project constraints:
 ### Containment isolation
 
 - `.home-page::before` and `body::before` are fully isolated with `contain: strict`;
-- `material-glass-card` / `ui-surface-interactive` own shared card material and interaction, while `.chapter-card` and `.mdx-doc-card` keep document-specific behavior;
+- `material-glass-elevated` / `ui-surface-interactive` own shared card material and interaction, while `.chapter-card` and `.mdx-doc-card` keep document-specific behavior;
 - The particle layer uses `contain: layout style paint`;
 - `will-change` is set only while the element is alive and cleaned up on removal.
 

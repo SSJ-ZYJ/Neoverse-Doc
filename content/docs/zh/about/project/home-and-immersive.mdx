@@ -270,7 +270,7 @@ TOC thumb 遵循项目约束：
 ### Containment 隔离
 
 - `.home-page::before`、`body::before` 使用 `contain: strict` 完全隔离；
-- `material-glass-card` / `ui-surface-interactive` 与 `.chapter-card`、`.mdx-doc-card` 分别承担通用卡片材质和文档专属交互；
+- `material-glass-elevated` / `ui-surface-interactive` 与 `.chapter-card`、`.mdx-doc-card` 分别承担通用卡片材质和文档专属交互；
 - 粒子层使用 `contain: layout style paint`；
 - 仅在元素存活期间设置 `will-change`，移除时清理。
 

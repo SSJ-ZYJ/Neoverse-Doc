@@ -33,4 +33,6 @@ assert.ok(error.includes('aria-label="Error details"'));
 assert.ok(error.includes('data-custom-icon=""'));
 assert.ok(error.includes('An error occurred.'));
 
-console.log('Fumadocs callout compatibility passed: aliases, status surfaces, icons, title, and native attributes.');
+console.log(
+  'Fumadocs callout compatibility passed: aliases, status surfaces, icons, title, and native attributes.',
+);

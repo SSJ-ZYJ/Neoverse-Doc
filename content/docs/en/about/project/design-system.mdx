@@ -11,6 +11,10 @@ author:
 
 ## 1. Styles Directory Structure
 
+Shared packages use exact npm versions: Tokens / Tailwind / React `0.3.0`, Motion / Glass Runtime `0.2.1`, and Giscus Theme `0.2.0`. A clean checkout can run `bun install --frozen-lockfile` without historical tarballs from a sibling repository.
+
+Interactive `UiAction`, `UiButton`, and `UiIconButton` imports pass through the narrow client entry at `src/runtime/neoverse-ui.ts`, keeping event handlers inside the RSC client boundary. Pages and presentational `UiNotice` rendering stay on the server. Docs continues to own routing, business state, and layout.
+
 `src/app/globals.css` remains the Docs aggregation entry point, but the shared foundation is imported from Neoverse-UI instead of being redefined locally:
 
 ```text
@@ -70,9 +74,9 @@ Tokens bridge to the Fumadocs UI color system through the `--color-fd-*` and `--
 
 ## 3. Glass Material System
 
-Shared Glass Material comes from `@neoverse-ui/tailwind`. Core surfaces use `material-glass-subtle`, `material-glass-elevated`, `material-glass-card`, and `material-glass-immersive`. These classes share the same `--neoverse-material-*` contract with `@neoverse-ui/glass-runtime`, while CSS remains the fallback when WebGL is unavailable.
+Shared Glass Material comes from `@neoverse-ui/tailwind`. Core surfaces use exactly three presets: `material-glass-subtle`, `material-glass-elevated`, and `material-glass-immersive`. These classes share the same `--neoverse-material-*` contract with `@neoverse-ui/glass-runtime`, while CSS remains the fallback when WebGL is unavailable.
 
-Docs no longer maintains its own generic `.glass-card` / `.glass-chip` / `.control-surface` layer. Shared actions use `UiAction` from `@neoverse-ui/react`, shared cards use `material-glass-card`, and interactive surfaces use `ui-surface-interactive`. `src/ui/surfaces/glass.css` is limited to Docs ambience, global typography, and document-scene adaptations such as `.glass-codeblock`.
+Docs no longer maintains a parallel generic card / chip / control-surface material layer. Shared actions use `UiAction` from `@neoverse-ui/react`, shared cards use `material-glass-elevated`, and interactive surfaces use `ui-surface-interactive`. `src/ui/surfaces/glass.css` is limited to Docs ambience, global typography, and document-scene adaptations such as `.glass-codeblock`.
 
 ### Current Adaptation Boundary
 

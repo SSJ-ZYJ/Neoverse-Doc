@@ -27,12 +27,12 @@
     "@fuma-translate/react": "^1.0.2",
     "@giscus/react": "^3.1.0",
     "@mogeko/maple-mono-cn": "^7.9.0",
-    "@neoverse-ui/giscus-theme": "file:../Neoverse-UI/.release/packages/neoverse-ui-giscus-theme-0.1.0.tgz",
-    "@neoverse-ui/glass-runtime": "file:../Neoverse-UI/.release/packages/neoverse-ui-glass-runtime-0.1.0.tgz",
-    "@neoverse-ui/motion": "file:../Neoverse-UI/.release/packages/neoverse-ui-motion-0.1.0.tgz",
-    "@neoverse-ui/react": "file:../Neoverse-UI/.release/packages/neoverse-ui-react-0.1.0.tgz",
-    "@neoverse-ui/tailwind": "file:../Neoverse-UI/.release/packages/neoverse-ui-tailwind-0.1.0.tgz",
-    "@neoverse-ui/tokens": "file:../Neoverse-UI/.release/packages/neoverse-ui-tokens-0.1.0.tgz",
+    "@neoverse-ui/giscus-theme": "0.2.0",
+    "@neoverse-ui/glass-runtime": "0.2.1",
+    "@neoverse-ui/motion": "0.2.1",
+    "@neoverse-ui/react": "0.3.0",
+    "@neoverse-ui/tailwind": "0.3.0",
+    "@neoverse-ui/tokens": "0.3.0",
     "@orama/tokenizers": "^3.1.18",
     "framer-motion": "^13.0.0",
     "fumadocs-core": "^16.14.2",
@@ -64,9 +64,9 @@
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "@neoverse-ui/motion": "file:../Neoverse-UI/.release/packages/neoverse-ui-motion-0.1.0.tgz",
-    "@neoverse-ui/tailwind": "file:../Neoverse-UI/.release/packages/neoverse-ui-tailwind-0.1.0.tgz",
-    "@neoverse-ui/tokens": "file:../Neoverse-UI/.release/packages/neoverse-ui-tokens-0.1.0.tgz"
+    "@neoverse-ui/motion": "0.2.1",
+    "@neoverse-ui/tailwind": "0.3.0",
+    "@neoverse-ui/tokens": "0.3.0"
   },
   "ignoreScripts": [
     "sharp",

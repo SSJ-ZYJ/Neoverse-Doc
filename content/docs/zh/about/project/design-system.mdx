@@ -11,6 +11,10 @@ author:
 
 ## 一、样式目录结构
 
+共享包使用精确 npm 版本：Tokens / Tailwind / React 为 `0.3.0`，Motion / Glass Runtime 为 `0.2.1`，Giscus Theme 为 `0.2.0`。干净 checkout 可直接执行 `bun install --frozen-lockfile`，无需兄弟仓库的历史 tarball。
+
+交互组件 `UiAction`、`UiButton`、`UiIconButton` 经 `src/runtime/neoverse-ui.ts` 的窄客户端入口接入，避免事件处理器穿过 RSC 边界；页面和展示用 `UiNotice` 仍在服务端渲染。路由、业务状态和布局继续由 Docs 管理。
+
 `src/app/globals.css` 仍是 Docs 的样式聚合入口，但共享基础不再由 Docs 自己定义，而是从 Neoverse-UI 导入：
 
 ```text
@@ -70,9 +74,9 @@ Token 通过 `--color-fd-*` 与 `--fd-primary` 别名桥接到 Fumadocs UI 的�
 
 ## 三、玻璃形态系统
 
-共享 Glass Material 由 `@neoverse-ui/tailwind` 提供，核心表面使用 `material-glass-subtle`、`material-glass-elevated`、`material-glass-card` 与 `material-glass-immersive`。这些类与 `@neoverse-ui/glass-runtime` 使用同一套 `--neoverse-material-*` 契约，WebGL 不可用时仍保留 CSS 降级。
+共享 Glass Material 由 `@neoverse-ui/tailwind` 提供，核心表面只保留三档：`material-glass-subtle`、`material-glass-elevated` 与 `material-glass-immersive`。这些类与 `@neoverse-ui/glass-runtime` 使用同一套 `--neoverse-material-*` 契约，WebGL 不可用时仍保留 CSS 降级。
 
-Docs 不再维护自己的通用 `.glass-card` / `.glass-chip` / `.control-surface`。通用操作使用 `@neoverse-ui/react` 的 `UiAction`，通用卡片使用 `material-glass-card`，交互表面使用 `ui-surface-interactive`。`src/ui/surfaces/glass.css` 只保留 Docs 环境光、全局排版与文档场景适配，`.glass-codeblock` 等文档语义表面仍属于 Docs。
+Docs 不再维护另一套通用卡片、Chip 与 Control Surface 材质层。通用操作使用 `@neoverse-ui/react` 的 `UiAction`，通用卡片使用 `material-glass-elevated`，交互表面使用 `ui-surface-interactive`。`src/ui/surfaces/glass.css` 只保留 Docs 环境光、全局排版与文档场景适配，`.glass-codeblock` 等文档语义表面仍属于 Docs。
 
 ### 当前适配边界
 

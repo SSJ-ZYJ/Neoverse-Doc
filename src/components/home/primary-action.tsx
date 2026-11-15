@@ -2,7 +2,7 @@
 // pointer-only magnet effect; keyboard and touch behavior stays native.
 // 首页主操作组合集中式转场链接与仅指针磁吸效果；键盘和触摸保持原生行为。
 
-import { UiAction } from '@neoverse-ui/react';
+import { UiAction } from '@/runtime/neoverse-ui';
 import { ArrowUpRight } from 'lucide-react';
 import { Magnet } from '@/components/react-bits/magnet';
 import { TransitionLink } from '@/features/transition';

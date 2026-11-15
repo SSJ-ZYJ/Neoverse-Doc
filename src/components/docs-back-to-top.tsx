@@ -4,7 +4,7 @@
 'use client';
 
 import { ArrowUp } from 'lucide-react';
-import { UiIconButton } from '@neoverse-ui/react';
+import { UiIconButton } from '@/runtime/neoverse-ui';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { prefersReducedMotion } from '@/runtime/motion/preferences';

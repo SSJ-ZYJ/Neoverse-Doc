@@ -2,7 +2,7 @@
 // authoring Chapter tree and contribution links as secondary destinations.
 // 多区段首页门户先呈现产品入口，再把作者编排的章节树与共建入口置于次级层。
 
-import { UiAction } from '@neoverse-ui/react';
+import { UiAction } from '@/runtime/neoverse-ui';
 import { ArrowDown, BookOpen, Code2, MessageSquareText } from 'lucide-react';
 import { AnimatedContent } from '@/components/react-bits/animated-content';
 import { LightRays } from '@/components/react-bits/light-rays';

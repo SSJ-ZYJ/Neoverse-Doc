@@ -5,6 +5,8 @@
 # main 合并后的生产构建门禁：`bun run build` 内部已含 prebuild 的架构与
 # 内容校验、postbuild 的产物完整性验证，本流程不重复执行任何子检查；
 # 快速质量检查由 PR 门禁保证 —— 见 docs/adr/0009。
+# Reading checks reuse the static export from this build.
+# 阅读回归复用本次构建的静态产物。
 name: Build
 
 on:
@@ -37,3 +39,7 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Production build
         run: bun run build
+      - name: Install Chromium for reading checks
+        run: bunx puppeteer browsers install chrome
+      - name: Reading component regression
+        run: bun run check:reading

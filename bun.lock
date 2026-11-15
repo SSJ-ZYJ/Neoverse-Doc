@@ -8,12 +8,12 @@
         "@fuma-translate/react": "^1.0.2",
         "@giscus/react": "^3.1.0",
         "@mogeko/maple-mono-cn": "^7.9.0",
-        "@neoverse-ui/giscus-theme": "file:../Neoverse-UI/.release/packages/neoverse-ui-giscus-theme-0.1.0.tgz",
-        "@neoverse-ui/glass-runtime": "file:../Neoverse-UI/.release/packages/neoverse-ui-glass-runtime-0.1.0.tgz",
-        "@neoverse-ui/motion": "file:../Neoverse-UI/.release/packages/neoverse-ui-motion-0.1.0.tgz",
-        "@neoverse-ui/react": "file:../Neoverse-UI/.release/packages/neoverse-ui-react-0.1.0.tgz",
-        "@neoverse-ui/tailwind": "file:../Neoverse-UI/.release/packages/neoverse-ui-tailwind-0.1.0.tgz",
-        "@neoverse-ui/tokens": "file:../Neoverse-UI/.release/packages/neoverse-ui-tokens-0.1.0.tgz",
+        "@neoverse-ui/giscus-theme": "0.2.0",
+        "@neoverse-ui/glass-runtime": "0.2.1",
+        "@neoverse-ui/motion": "0.2.1",
+        "@neoverse-ui/react": "0.3.0",
+        "@neoverse-ui/tailwind": "0.3.0",
+        "@neoverse-ui/tokens": "0.3.0",
         "@orama/tokenizers": "^3.1.18",
         "framer-motion": "^13.0.0",
         "fumadocs-core": "^16.14.2",
@@ -52,9 +52,9 @@
     "puppeteer",
   ],
   "overrides": {
-    "@neoverse-ui/motion": "file:../Neoverse-UI/.release/packages/neoverse-ui-motion-0.1.0.tgz",
-    "@neoverse-ui/tailwind": "file:../Neoverse-UI/.release/packages/neoverse-ui-tailwind-0.1.0.tgz",
-    "@neoverse-ui/tokens": "file:../Neoverse-UI/.release/packages/neoverse-ui-tokens-0.1.0.tgz",
+    "@neoverse-ui/motion": "0.2.1",
+    "@neoverse-ui/tailwind": "0.3.0",
+    "@neoverse-ui/tokens": "0.3.0",
   },
   "packages": {
     "@alloc/quick-lru": ["@alloc/quick-lru@5.2.0", "https://registry.npmmirror.com/@alloc/quick-lru/-/quick-lru-5.2.0.tgz", {}, "sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw=="],
@@ -229,17 +229,19 @@
 
     "@mogeko/maple-mono-cn": ["@mogeko/maple-mono-cn@7.9.0", "https://registry.npmmirror.com/@mogeko/maple-mono-cn/-/maple-mono-cn-7.9.0.tgz", {}, "sha512-NZls63+8Q4+17saZqhN5sFB9UqIfyI73q+NNyXNQFmdzivzSYAKLCuo2yvheyEm95kuH8VEhwTl4YvbMoqIbFw=="],
 
-    "@neoverse-ui/giscus-theme": ["@neoverse-ui/giscus-theme@../Neoverse-UI/.release/packages/neoverse-ui-giscus-theme-0.1.0.tgz", {}, "sha512-5c4c2BbD2aKy/jvDLt4KV/T9nYZ8x3OXupr0cM/dOW4YHjQ1nXVsHmA4bIaPinnTsoPWzibSdsZbsXbiTVrdAw=="],
+    "@neoverse-ui/giscus-theme": ["@neoverse-ui/giscus-theme@0.2.0", "", {}, "sha512-HmuH4Nx59jGnrctQuEN+deixtMDzXejNqXCI/ot40rIA5RsLhr9n26Dm0oMmviwLk5iJNxs35BSjR/q6QeZ4vw=="],
 
-    "@neoverse-ui/glass-runtime": ["@neoverse-ui/glass-runtime@../Neoverse-UI/.release/packages/neoverse-ui-glass-runtime-0.1.0.tgz", {}, "sha512-ix9p75JAi9fuMSFuMfgpyu4HEmMEB/+jw4QudOb4ec9eeESErL6onU5+iVMiKw05SuOs2459sM8ZGNe3Ew3K3Q=="],
+    "@neoverse-ui/glass-runtime": ["@neoverse-ui/glass-runtime@0.2.1", "", {}, "sha512-ear0kgdmTYPP5u5pYUJXe8DT8ySv4i96HY7tH7s8gMvSjj7bqBzLSCJsRZT5OPa3bXVk+IBvyORvZMsxusl4Yg=="],
 
-    "@neoverse-ui/motion": ["@neoverse-ui/motion@../Neoverse-UI/.release/packages/neoverse-ui-motion-0.1.0.tgz", { "dependencies": { "@neoverse-ui/tokens": "^0.1.0" } }, "sha512-Ls6O3Cp6APYPjw/5Fh6LO7mAFIMp0ZGR9O93qvmIvKhFXhiLDab4Mudnda34iCIXrabenlLphcgaAXzwEUaK5A=="],
+    "@neoverse-ui/motion": ["@neoverse-ui/motion@0.2.1", "", { "dependencies": { "@neoverse-ui/tokens": "^0.3.0" } }, "sha512-KXmEAxZT/9yzdfQNZ315vHIzbZjnuX4zhQU7Vs+xASlk3FiyfBhwM/cFfZBRR/C7YJMemDfBJbngA6uxKW43EA=="],
 
-    "@neoverse-ui/react": ["@neoverse-ui/react@../Neoverse-UI/.release/packages/neoverse-ui-react-0.1.0.tgz", { "dependencies": { "@neoverse-ui/tailwind": "^0.1.0" }, "peerDependencies": { "react": ">=19.0.0 <20.0.0" } }, "sha512-OfWdoCQNdNacGnFwy7p2VjKaLxJGp9Af8+pMVpRwfXKUc7xWD3jm4Idv8rGnUFHkUnkVcLcJPFtSNBZE5Vb5bQ=="],
+    "@neoverse-ui/overlay-runtime": ["@neoverse-ui/overlay-runtime@0.3.0", "", {}, "sha512-b2hA0opTUPoxsOXWc3/BbKrpNx/Ih1SyRN1DWFt7/P2GfNOV5cAxjI2xtAY3Cqs4QiiyWFJP2mmbhrMJHUN/fQ=="],
 
-    "@neoverse-ui/tailwind": ["@neoverse-ui/tailwind@../Neoverse-UI/.release/packages/neoverse-ui-tailwind-0.1.0.tgz", { "dependencies": { "@neoverse-ui/motion": "^0.1.0", "@neoverse-ui/tokens": "^0.1.0" } }, "sha512-9e4XdpPrbNBTw6y+Yy1YUUuUwh90VlQDLL4fvB2C5dsHchqunLpMdPva+rTnJHOWGeqCO2fVtUOyHcbZaWDhlw=="],
+    "@neoverse-ui/react": ["@neoverse-ui/react@0.3.0", "", { "dependencies": { "@neoverse-ui/motion": "^0.2.1", "@neoverse-ui/overlay-runtime": "^0.3.0", "@neoverse-ui/tailwind": "^0.3.0" }, "peerDependencies": { "react": ">=19.0.0 <20.0.0" } }, "sha512-9be1usxwenr2/db8/LXZ5ukoYkdSeudjy9mqtPGkqWwaNvlAGJyccdtgcdOyhyC+lU9hoU0D5tz+TujQ4A860w=="],
 
-    "@neoverse-ui/tokens": ["@neoverse-ui/tokens@../Neoverse-UI/.release/packages/neoverse-ui-tokens-0.1.0.tgz", {}, "sha512-2maf0NSL8PsK5Vcm15eh76LBJ+TaDl59c51MNQ+KFoTTdsfIYLvvnVCkKac9Dct46kEmpQclxRAUSs5reHaFxg=="],
+    "@neoverse-ui/tailwind": ["@neoverse-ui/tailwind@0.3.0", "", { "dependencies": { "@neoverse-ui/motion": "^0.2.1", "@neoverse-ui/tokens": "^0.3.0" } }, "sha512-Wc1IwftuI4pbGidq3pnib9ift9TqFEr2iUTLRe/uKBjiMOlRoraUCTTuSOiJPjXMhlMWcD77PGOxS9HAMg12MQ=="],
+
+    "@neoverse-ui/tokens": ["@neoverse-ui/tokens@0.3.0", "", {}, "sha512-xLIu9pYb8DRfarpXSgG2dtmyPkwad3BCeStcsqy6oKz8dm5tpZQ/y3ymmxuwFk4i0Mp3E2TZTP918hGLBFxuIQ=="],
 
     "@next/env": ["@next/env@16.3.0", "https://registry.npmmirror.com/@next/env/-/env-16.3.0.tgz", {}, "sha512-o9r1S0BNiNreHP9Vs+Qnqd9kviDkJh8xIACY7UFZSmiGbbQRzPBBosvHzAU4TULHOIuOj/18RSsyz2qrREmIFw=="],
 
